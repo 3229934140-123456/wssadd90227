@@ -1,0 +1,45 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: anesthesia-timer
+  datasource:
+    url: jdbc:mysql://localhost:3306/anesthesia_timer?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.medcos.anesthesia.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+app:
+  timer:
+    pre-remind-minutes: 5
+    scan-interval-seconds: 30
+  wecom:
+    enabled: false
+    corp-id: your-corp-id
+    agent-id: your-agent-id
+    secret: your-secret
+    base-url: https://qyapi.weixin.qq.com/cgi-bin
+
+logging:
+  level:
+    com.medcos.anesthesia: info
